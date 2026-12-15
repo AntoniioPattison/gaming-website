@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Nomad Journal — Curated travel stories, field guides, and slow-travel dispatches from around the world." />
+  <meta name="description" content="Nomad Journal — Curated slow-travel dispatches, interactive dispatch atlas, and field guides from around the world." />
   <title>Nomad Journal — Travel Blog &amp; Field Guides</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,7 +30,9 @@
 
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="#featured" class="nav-link">Featured</a>
-        <a href="#stories" class="nav-link">Stories</a>
+        <a href="#atlas" class="nav-link">Atlas</a>
+        <a href="#stories" class="nav-link">Dispatches</a>
+        <a href="#collections" class="nav-link">Series</a>
         <a href="#destinations" class="nav-link">Destinations</a>
         <a href="#newsletter" class="nav-link">Newsletter</a>
       </nav>
@@ -84,8 +86,10 @@
         </button>
       </div>
       <nav class="drawer-nav" aria-label="Mobile navigation links">
-        <a href="#featured" class="drawer-link">Featured Story</a>
-        <a href="#stories" class="drawer-link">Latest Stories</a>
+        <a href="#featured" class="drawer-link">Featured Dispatch</a>
+        <a href="#atlas" class="drawer-link">Dispatch Atlas</a>
+        <a href="#stories" class="drawer-link">Latest Dispatches</a>
+        <a href="#collections" class="drawer-link">Field Series</a>
         <a href="#destinations" class="drawer-link">Popular Destinations</a>
         <a href="#newsletter" class="drawer-link">Newsletter</a>
       </nav>
@@ -96,14 +100,18 @@
     <!-- Hero Featured Dispatch -->
     <section class="hero-section" id="featured" aria-label="Featured travel story">
       <div class="container">
-        <article class="hero-card">
-          <div class="hero-media">
+        <article class="hero-card" data-flare>
+          <div class="hero-media fallback-media-asia">
             <img
               src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=80"
               alt="Traditional wooden street and lanterns in Kyoto at dusk"
               loading="eager"
-              onerror="this.style.display='none'"
+              onerror="this.classList.add('is-broken')"
             />
+            <div class="media-fallback-label" aria-hidden="true">
+              <span class="fallback-coords">35.0116° N, 135.7681° E</span>
+              <span class="fallback-place">Kyoto, Japan</span>
+            </div>
             <div class="hero-scrim" aria-hidden="true"></div>
             <span class="hero-badge">Featured Dispatch</span>
           </div>
@@ -120,6 +128,26 @@
             <p class="hero-excerpt">
               Stepping away from the crowded shrines at sunrise reveals a slower Kyoto—where moss gardens, neighborhood kissaten coffee bars, and wooden machiya townhouses still set the pace of the morning.
             </p>
+
+            <dl class="hero-specs" aria-label="Field guide quick specs">
+              <div class="hero-spec-item">
+                <dt>Season</dt>
+                <dd>Spring · Autumn</dd>
+              </div>
+              <div class="hero-spec-item">
+                <dt>Pace</dt>
+                <dd>Leisurely</dd>
+              </div>
+              <div class="hero-spec-item">
+                <dt>Budget</dt>
+                <dd>$85–120/day</dd>
+              </div>
+              <div class="hero-spec-item">
+                <dt>Transit</dt>
+                <dd>Local Rail &amp; Foot</dd>
+              </div>
+            </dl>
+
             <div class="hero-footer">
               <div class="author-mini">
                 <div class="author-avatar" aria-hidden="true">ML</div>
@@ -128,44 +156,222 @@
                   <div class="author-role">Kyoto &amp; Kansai</div>
                 </div>
               </div>
-              <button type="button" class="btn-primary" data-open-story="kyoto-dawn">
-                Read Story
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </button>
+              <div class="hero-cta-group">
+                <a href="#atlas" class="btn-secondary" data-focus-pin="kyoto-dawn">Locate on Atlas</a>
+                <button type="button" class="btn-primary" data-open-story="kyoto-dawn">
+                  Read Story
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
         </article>
       </div>
     </section>
 
+    <!-- Interactive Dispatch Atlas -->
+    <section class="atlas-section" id="atlas" aria-label="Interactive Dispatch Atlas">
+      <div class="container">
+        <div class="atlas-card" data-flare>
+          <div class="atlas-header">
+            <div>
+              <span class="atlas-kicker">Field Cartography</span>
+              <h2>Interactive Dispatch Atlas</h2>
+              <p class="atlas-subtitle">Explore every slow-travel route by coordinates, seasonal window, and local transit. Select any pin to preview or open its field guide.</p>
+            </div>
+            <div class="atlas-region-pills" role="group" aria-label="Jump to region on atlas">
+              <button type="button" class="atlas-region-btn active" data-atlas-region="all">All Regions</button>
+              <button type="button" class="atlas-region-btn" data-atlas-region="Asia">Asia</button>
+              <button type="button" class="atlas-region-btn" data-atlas-region="Europe">Europe</button>
+              <button type="button" class="atlas-region-btn" data-atlas-region="Americas">Americas</button>
+              <button type="button" class="atlas-region-btn" data-atlas-region="Africa">Africa</button>
+              <button type="button" class="atlas-region-btn" data-atlas-region="Oceania">Oceania</button>
+            </div>
+          </div>
+
+          <div class="atlas-layout">
+            <div class="atlas-map-stage" id="atlas-map-stage">
+              <svg class="atlas-svg" viewBox="0 0 1000 460" role="img" aria-label="World map showing Nomad Journal dispatch locations">
+                <!-- Ocean Graticule -->
+                <g class="map-graticule" aria-hidden="true">
+                  <line x1="0" y1="95" x2="1000" y2="95" />
+                  <line x1="0" y1="185" x2="1000" y2="185" />
+                  <line x1="0" y1="264" x2="1000" y2="264" class="equator-line" />
+                  <line x1="0" y1="343" x2="1000" y2="343" />
+                  <line x1="166" y1="0" x2="166" y2="460" />
+                  <line x1="333" y1="0" x2="333" y2="460" />
+                  <line x1="500" y1="0" x2="500" y2="460" class="meridian-line" />
+                  <line x1="666" y1="0" x2="666" y2="460" />
+                  <line x1="833" y1="0" x2="833" y2="460" />
+                </g>
+
+                <!-- Stylized Continents (Equirectangular 180W-180E, 78N-58S) -->
+                <g class="map-landmasses" aria-hidden="true">
+                  <!-- North & Central America -->
+                  <path d="M33,44 L67,24 L111,27 L153,27 L236,20 L319,47 L347,88 L314,112 L292,145 L278,179 L269,166 L250,166 L231,176 L233,199 L250,193 L258,193 L269,230 L283,237 L278,233 L261,223 L244,213 L208,196 L194,183 L175,155 L156,128 L153,98 L125,71 L78,61 L50,78 Z" />
+                  <!-- Greenland -->
+                  <path d="M356,61 L383,61 L444,27 L439,3 L347,3 L339,34 Z" />
+                  <!-- South America -->
+                  <path d="M283,233 L300,223 L328,230 L361,260 L403,284 L394,307 L386,338 L353,375 L328,399 L317,419 L311,446 L294,443 L294,406 L303,365 L306,324 L286,304 L275,281 L281,257 Z" />
+                  <!-- Europe -->
+                  <path d="M475,139 L475,118 L494,118 L486,101 L506,91 L522,81 L528,68 L514,57 L533,41 L556,27 L583,27 L583,61 L561,64 L556,78 L578,108 L578,125 L567,135 L558,139 L550,128 L544,135 L536,122 L525,115 L514,118 L508,122 L497,135 L486,142 Z" />
+                  <!-- Great Britain -->
+                  <path d="M483,95 L486,68 L494,68 L503,88 L497,95 Z" />
+                  <!-- Africa -->
+                  <path d="M483,142 L528,139 L533,152 L569,156 L592,159 L619,223 L642,223 L636,247 L614,270 L611,301 L597,345 L578,375 L550,382 L539,338 L533,304 L525,267 L522,250 L506,243 L478,247 L453,213 L456,189 L472,162 Z" />
+                  <!-- Madagascar -->
+                  <path d="M636,304 L639,324 L631,348 L622,345 L622,318 Z" />
+                  <!-- Asia -->
+                  <path d="M583,27 L661,30 L703,20 L789,7 L875,24 L972,41 L950,61 L933,91 L892,85 L878,115 L858,145 L850,135 L839,128 L833,145 L839,162 L817,189 L803,196 L803,223 L789,257 L778,243 L767,210 L753,189 L736,196 L717,237 L700,199 L686,179 L658,176 L653,183 L664,189 L650,206 L622,220 L597,169 L600,142 L578,139 L575,125 L600,118 L611,108 L589,108 L583,61 Z" />
+                  <!-- Japan -->
+                  <path d="M864,156 L878,149 L889,142 L892,125 L903,115 L892,112 L886,132 L875,142 L861,152 Z" />
+                  <!-- Maritime SE Asia -->
+                  <path d="M767,247 L792,284 L817,291 L789,287 L764,254 Z" />
+                  <path d="M806,260 L825,243 L828,274 L808,274 Z" />
+                  <!-- Australia -->
+                  <path d="M817,338 L839,321 L864,304 L878,314 L894,301 L914,331 L925,358 L917,389 L892,392 L867,372 L839,379 L819,379 Z" />
+                  <!-- New Zealand -->
+                  <path d="M983,382 L994,392 L986,402 L981,396 Z" />
+                  <path d="M978,402 L983,409 L967,419 L961,416 L972,406 Z" />
+                </g>
+
+                <!-- Slow-Travel Route Arcs (populated by js/app.js) -->
+                <g class="map-routes" id="atlas-routes" aria-hidden="true"></g>
+              </svg>
+
+              <!-- Interactive HTML Pin Overlay (populated by js/app.js) -->
+              <div class="atlas-pins-layer" id="atlas-pins-layer"></div>
+
+              <div class="atlas-legend" aria-hidden="true">
+                <span class="legend-item"><span class="legend-dot"></span> Dispatch Pin</span>
+                <span class="legend-item"><span class="legend-dash"></span> Overland / Sea Corridor</span>
+              </div>
+            </div>
+
+            <aside class="atlas-inspector" id="atlas-inspector" aria-live="polite">
+              <!-- Populated by js/app.js -->
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Filter & Search Toolbar -->
     <section class="toolbar-section" id="stories" aria-label="Filter and search stories">
-      <div class="container toolbar-inner">
-        <div class="filter-pills" role="tablist" aria-label="Filter stories by category">
-          <button type="button" class="filter-pill active" data-category="all" role="tab" aria-selected="true">All</button>
-          <button type="button" class="filter-pill" data-category="Asia" role="tab" aria-selected="false">Asia</button>
-          <button type="button" class="filter-pill" data-category="Europe" role="tab" aria-selected="false">Europe</button>
-          <button type="button" class="filter-pill" data-category="Americas" role="tab" aria-selected="false">Americas</button>
-          <button type="button" class="filter-pill" data-category="Mountains" role="tab" aria-selected="false">Mountains</button>
-          <button type="button" class="filter-pill" data-category="Coastal" role="tab" aria-selected="false">Coastal</button>
-          <button type="button" class="filter-pill" data-category="Food & Culture" role="tab" aria-selected="false">Food &amp; Culture</button>
+      <div class="container toolbar-stack">
+        <div class="toolbar-inner">
+          <div class="filter-pills" role="tablist" aria-label="Filter stories by category">
+            <button type="button" class="filter-pill active" data-category="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-pill" data-category="Asia" role="tab" aria-selected="false">Asia</button>
+            <button type="button" class="filter-pill" data-category="Europe" role="tab" aria-selected="false">Europe</button>
+            <button type="button" class="filter-pill" data-category="Americas" role="tab" aria-selected="false">Americas</button>
+            <button type="button" class="filter-pill" data-category="Africa" role="tab" aria-selected="false">Africa</button>
+            <button type="button" class="filter-pill" data-category="Oceania" role="tab" aria-selected="false">Oceania</button>
+            <button type="button" class="filter-pill" data-category="Mountains" role="tab" aria-selected="false">Mountains</button>
+            <button type="button" class="filter-pill" data-category="Coastal" role="tab" aria-selected="false">Coastal</button>
+            <button type="button" class="filter-pill" data-category="Rail" role="tab" aria-selected="false">Rail</button>
+            <button type="button" class="filter-pill" data-category="Food & Culture" role="tab" aria-selected="false">Food &amp; Culture</button>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label for="search-input" class="sr-only">Search travel stories</label>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Search places, transit, food..."
+              autocomplete="off"
+            />
+          </div>
         </div>
 
-        <div class="search-box">
-          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <label for="search-input" class="sr-only">Search travel stories</label>
-          <input
-            type="search"
-            id="search-input"
-            placeholder="Search places, trails, food..."
-            autocomplete="off"
-          />
+        <div class="toolbar-controls" aria-label="Field-guide filters and sorting">
+          <div class="control-group">
+            <label for="season-filter" class="control-label">Season</label>
+            <select id="season-filter" class="control-select">
+              <option value="all">All Seasons</option>
+              <option value="Spring">Spring</option>
+              <option value="Summer">Summer</option>
+              <option value="Autumn">Autumn</option>
+              <option value="Winter">Winter</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="pace-filter" class="control-label">Pace</label>
+            <select id="pace-filter" class="control-select">
+              <option value="all">All Paces</option>
+              <option value="Leisurely">Leisurely</option>
+              <option value="Moderate">Moderate</option>
+              <option value="Challenging">Challenging</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="sort-select" class="control-label">Sort by</label>
+            <select id="sort-select" class="control-select">
+              <option value="newest">Newest Dispatches</option>
+              <option value="liked">Most Liked</option>
+              <option value="shortest">Quickest Read</option>
+              <option value="longest">Longest Read</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="flare-preset" class="control-label">Flare FX</label>
+            <select id="flare-preset" class="control-select">
+              <option value="vivid">Vivid Curve</option>
+              <option value="subtle">Subtle Lens</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn-fx-customize" id="flare-customize-toggle" aria-expanded="false" aria-controls="flare-customizer">
+            Customize FX
+          </button>
+
+          <button type="button" class="btn-clear-filters" id="clear-controls-btn" hidden>
+            Clear Filters
+          </button>
+        </div>
+
+        <div class="flare-customizer" id="flare-customizer" hidden>
+          <div class="flare-customizer-header">
+            <div>
+              <strong>Scroll Flare Customizer</strong>
+              <span class="muted">Adjust horizontal edge flare, 3D perspective bend, and scroll-velocity boost</span>
+            </div>
+            <button type="button" class="btn-clear-filters" id="flare-reset-btn">Reset FX</button>
+          </div>
+          <div class="flare-sliders-grid">
+            <label class="flare-slider-field">
+              <span class="flare-slider-label">
+                <span>Edge Spread</span>
+                <output id="flare-spread-val">0.08</output>
+              </span>
+              <input type="range" id="flare-spread" min="0" max="0.18" step="0.01" value="0.08" />
+            </label>
+            <label class="flare-slider-field">
+              <span class="flare-slider-label">
+                <span>3D Curve Tilt</span>
+                <output id="flare-tilt-val">7°</output>
+              </span>
+              <input type="range" id="flare-tilt" min="0" max="14" step="0.5" value="7" />
+            </label>
+            <label class="flare-slider-field">
+              <span class="flare-slider-label">
+                <span>Velocity Boost</span>
+                <output id="flare-velocity-val">1.0x</output>
+              </span>
+              <input type="range" id="flare-velocity" min="0" max="2" step="0.1" value="1" />
+            </label>
+          </div>
         </div>
       </div>
     </section>
@@ -176,7 +382,7 @@
         <div class="stories-column">
           <div class="section-heading">
             <h2 id="stories-heading">Latest Dispatches</h2>
-            <span class="results-count" id="results-count">6 stories</span>
+            <span class="results-count" id="results-count">12 dispatches</span>
           </div>
 
           <div class="articles-grid" id="articles-grid" aria-live="polite">
@@ -184,8 +390,8 @@
           </div>
 
           <div class="empty-state" id="empty-state" hidden>
-            <p>No travel stories match your current filter.</p>
-            <button type="button" class="btn-secondary" id="reset-filters-btn">Reset Filters</button>
+            <p>No travel dispatches match your current filters.</p>
+            <button type="button" class="btn-secondary" id="reset-filters-btn">Reset All Filters</button>
           </div>
         </div>
 
@@ -200,32 +406,50 @@
               </div>
             </div>
             <p class="widget-copy">
-              Independent dispatches written on the road—covering mountain passes, coastal towns, local kitchens, and rail journeys without the tourist checklists.
+              Independent dispatches written on the road—covering mountain passes, sleeper trains, local kitchens, and coastal tracks without the tourist checklists.
             </p>
             <dl class="stats-grid">
               <div>
                 <dt>Countries</dt>
-                <dd>42</dd>
+                <dd>45</dd>
               </div>
               <div>
-                <dt>Stories</dt>
-                <dd>128</dd>
+                <dt>Dispatches</dt>
+                <dd id="stat-dispatches">12</dd>
               </div>
               <div>
                 <dt>Rail Miles</dt>
-                <dd>18.4k</dd>
+                <dd>21.6k</dd>
               </div>
             </dl>
           </section>
 
           <!-- Popular Destinations Widget -->
           <section class="widget-card" id="destinations">
-            <h3 class="widget-title">Popular Destinations</h3>
+            <h3 class="widget-title">Field-Guide Hotspots</h3>
             <ul class="destination-list">
               <li>
                 <button type="button" class="destination-btn" data-quick-search="Kyoto">
                   <span class="dest-name">Kyoto, Japan</span>
                   <span class="dest-meta">Temples &amp; Tea</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="destination-btn" data-quick-search="Flåm">
+                  <span class="dest-name">Bergen–Flåm, Norway</span>
+                  <span class="dest-meta">Fjord Rail</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="destination-btn" data-quick-search="Marrakech">
+                  <span class="dest-name">Marrakech–Fès, Morocco</span>
+                  <span class="dest-meta">Sleeper &amp; Medina</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="destination-btn" data-quick-search="Fiordland">
+                  <span class="dest-name">Fiordland, New Zealand</span>
+                  <span class="dest-meta">Milford Track</span>
                 </button>
               </li>
               <li>
@@ -240,18 +464,6 @@
                   <span class="dest-meta">Markets &amp; Craft</span>
                 </button>
               </li>
-              <li>
-                <button type="button" class="destination-btn" data-quick-search="Patagonia">
-                  <span class="dest-name">El Chaltén, Argentina</span>
-                  <span class="dest-meta">Granite Peaks</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="destination-btn" data-quick-search="Lisbon">
-                  <span class="dest-name">Lisbon, Portugal</span>
-                  <span class="dest-meta">Atlantic Coast</span>
-                </button>
-              </li>
             </ul>
           </section>
 
@@ -259,7 +471,7 @@
           <section class="widget-card newsletter-widget" id="newsletter">
             <h3 class="widget-title">Sunday Field Notes</h3>
             <p class="widget-copy">
-              One thoughtful travel dispatch and a handpicked route map every Sunday morning. No spam.
+              One thoughtful travel dispatch, seasonal transit brief, and handpicked route map every Sunday morning. No spam.
             </p>
             <form id="newsletter-form" class="newsletter-form" novalidate>
               <label for="newsletter-email" class="sr-only">Email address</label>
@@ -277,6 +489,85 @@
         </aside>
       </div>
     </section>
+
+    <!-- Curated Field Series -->
+    <section class="collections-section" id="collections" aria-label="Curated Field Series">
+      <div class="container">
+        <div class="collections-header">
+          <div>
+            <span class="atlas-kicker">Thematic Dossiers</span>
+            <h2>Curated Slow-Travel Series</h2>
+            <p class="atlas-subtitle">Jump straight into multi-country field collections built around rail corridors, high passes, local kitchens, and wild coasts.</p>
+          </div>
+        </div>
+
+        <div class="collections-grid">
+          <article class="collection-card" data-flare>
+            <span class="tag-pill">Rail</span>
+            <h3>Sleeper &amp; Panorama Lines</h3>
+            <p>Overnight berths across Morocco, fjord climbs in Norway, West Highland steam, and Caucasus day trains.</p>
+            <div class="collection-footer">
+              <span class="muted">6 dispatches</span>
+              <button type="button" class="read-link" data-collection-tag="Rail">
+                Explore Series
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="collection-card" data-flare>
+            <span class="tag-pill">Mountains</span>
+            <h3>Rifugios, Huts &amp; High Passes</h3>
+            <p>Limestone towers in the Dolomites, Patagonian granite spires, Fiordland tramping huts, and Klein Karoo passes.</p>
+            <div class="collection-footer">
+              <span class="muted">6 dispatches</span>
+              <button type="button" class="read-link" data-collection-tag="Mountains">
+                Explore Series
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="collection-card" data-flare>
+            <span class="tag-pill">Coastal</span>
+            <h3>Atlantic, Fjord &amp; Volcanic Coasts</h3>
+            <p>Lisbon’s coastal trains, Jeju’s Olle basalt footpaths, Scottish sea lochs, and misty Fiordland sounds.</p>
+            <div class="collection-footer">
+              <span class="muted">4 dispatches</span>
+              <button type="button" class="read-link" data-collection-tag="Coastal">
+                Explore Series
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="collection-card" data-flare>
+            <span class="tag-pill">Food &amp; Culture</span>
+            <h3>Markets, Tea Houses &amp; Cellars</h3>
+            <p>Kyoto kissaten mornings, Oaxaca heirloom corn markets, Fès spice alleys, Georgian qvevri cellars, and rooibos valleys.</p>
+            <div class="collection-footer">
+              <span class="muted">5 dispatches</span>
+              <button type="button" class="read-link" data-collection-tag="Food & Culture">
+                Explore Series
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -284,11 +575,13 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <span class="brand-text">Nomad<strong>Journal</strong></span>
-        <p class="muted">Field notes from slow journeys across six continents.</p>
+        <p class="muted">Field notes from slow journeys across five continents.</p>
       </div>
       <div class="footer-links">
         <a href="#featured">Featured</a>
-        <a href="#stories">Stories</a>
+        <a href="#atlas">Atlas</a>
+        <a href="#stories">Dispatches</a>
+        <a href="#collections">Series</a>
         <a href="#destinations">Destinations</a>
         <a href="#newsletter">Newsletter</a>
       </div>
@@ -304,19 +597,39 @@
           <span class="tag-pill" id="modal-category">Category</span>
           <span class="muted" id="modal-read-time">5 min read</span>
         </div>
-        <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Close article">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+
+        <div class="modal-reader-controls" aria-label="Reader typography controls">
+          <div class="font-control-group" role="group" aria-label="Text size">
+            <button type="button" class="reader-ctrl-btn" id="font-size-dec" aria-label="Decrease text size">A-</button>
+            <button type="button" class="reader-ctrl-btn" id="font-size-inc" aria-label="Increase text size">A+</button>
+          </div>
+          <button type="button" class="reader-ctrl-btn" id="font-family-toggle" aria-pressed="false" aria-label="Switch reader typeface">
+            Serif
+          </button>
+          <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Close article">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
       </header>
 
+      <div class="reading-progress" aria-hidden="true">
+        <div class="reading-progress-bar" id="reading-progress-bar"></div>
+      </div>
+
       <div class="modal-body" id="modal-scroll-body">
-        <div class="modal-cover">
+        <div class="modal-cover" id="modal-cover-box">
           <img id="modal-image" src="" alt="" />
+          <div class="media-fallback-label" aria-hidden="true">
+            <span class="fallback-coords" id="modal-fallback-coords"></span>
+            <span class="fallback-place" id="modal-fallback-place"></span>
+          </div>
         </div>
+
         <h2 id="modal-title">Story Title</h2>
+
         <div class="modal-author-row">
           <span id="modal-author">Author</span>
           <span aria-hidden="true">•</span>
@@ -325,28 +638,70 @@
           <time id="modal-date">Date</time>
         </div>
 
-        <div class="modal-prose" id="modal-prose"></div>
+        <!-- Field-Guide Spec Strip -->
+        <dl class="field-spec-strip" id="modal-specs" aria-label="Field guide specifications">
+          <div class="spec-cell">
+            <dt>Best Season</dt>
+            <dd id="spec-season">—</dd>
+          </div>
+          <div class="spec-cell">
+            <dt>Pace</dt>
+            <dd id="spec-pace">—</dd>
+          </div>
+          <div class="spec-cell">
+            <dt>Daily Budget</dt>
+            <dd id="spec-budget">—</dd>
+          </div>
+          <div class="spec-cell">
+            <dt>Transit</dt>
+            <dd id="spec-transit">—</dd>
+          </div>
+          <div class="spec-cell spec-cell-coords">
+            <dt>Coordinates</dt>
+            <dd id="spec-coords">—</dd>
+          </div>
+        </dl>
+
+        <div class="modal-prose" id="modal-prose" data-font-size="md" data-font-style="sans"></div>
 
         <aside class="travel-tip-box">
           <h3>Field Tip</h3>
           <p id="modal-tip"></p>
         </aside>
+
+        <section class="related-dispatches" aria-labelledby="related-heading">
+          <h3 id="related-heading">Continue the Journey</h3>
+          <div class="related-grid" id="modal-related-list"></div>
+        </section>
       </div>
 
       <footer class="modal-footer">
-        <button type="button" class="btn-secondary" id="modal-like-btn" aria-pressed="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
-          <span>Like</span>
-          <span id="modal-like-count">0</span>
-        </button>
+        <div class="modal-footer-left">
+          <button type="button" class="btn-secondary" id="modal-like-btn" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span>Like</span>
+            <span id="modal-like-count">0</span>
+          </button>
 
-        <button type="button" class="btn-secondary" id="modal-bookmark-btn" aria-pressed="false">
+          <button type="button" class="btn-secondary" id="modal-bookmark-btn" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span id="modal-bookmark-label">Save Story</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn-secondary" id="modal-share-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
           </svg>
-          <span id="modal-bookmark-label">Save Story</span>
+          <span id="modal-share-label">Copy Link</span>
         </button>
       </footer>
     </div>
