@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nomad Journal — Curated travel stories, field guides, and slow-travel dispatches from around the world." />
+  <title>Nomad Journal — Travel Blog &amp; Field Guides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Nomad Journal Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </span>
+        <span class="brand-text">Nomad<strong>Journal</strong></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#featured" class="nav-link">Featured</a>
+        <a href="#stories" class="nav-link">Stories</a>
+        <a href="#destinations" class="nav-link">Destinations</a>
+        <a href="#newsletter" class="nav-link">Newsletter</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="saved-filter-btn" aria-pressed="false" aria-label="Show saved stories">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span class="badge-count" id="saved-count">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-open" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="mobile-drawer" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+      <div class="drawer-header">
+        <span class="brand-text">Nomad<strong>Journal</strong></span>
+        <button type="button" class="icon-btn" id="mobile-menu-close" aria-label="Close menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <nav class="drawer-nav" aria-label="Mobile navigation links">
+        <a href="#featured" class="drawer-link">Featured Story</a>
+        <a href="#stories" class="drawer-link">Latest Stories</a>
+        <a href="#destinations" class="drawer-link">Popular Destinations</a>
+        <a href="#newsletter" class="drawer-link">Newsletter</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Featured Dispatch -->
+    <section class="hero-section" id="featured" aria-label="Featured travel story">
+      <div class="container">
+        <article class="hero-card">
+          <div class="hero-media">
+            <img
+              src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=80"
+              alt="Traditional wooden street and lanterns in Kyoto at dusk"
+              loading="eager"
+              onerror="this.style.display='none'"
+            />
+            <div class="hero-scrim" aria-hidden="true"></div>
+            <span class="hero-badge">Featured Dispatch</span>
+          </div>
+
+          <div class="hero-content">
+            <div class="meta-row">
+              <span class="tag-pill">Asia</span>
+              <span class="meta-dot" aria-hidden="true">•</span>
+              <time datetime="2026-12-08">Dec 8, 2026</time>
+              <span class="meta-dot" aria-hidden="true">•</span>
+              <span>7 min read</span>
+            </div>
+            <h1>Dawn Walks Through Kyoto’s Quiet Cedar Alleys</h1>
+            <p class="hero-excerpt">
+              Stepping away from the crowded shrines at sunrise reveals a slower Kyoto—where moss gardens, neighborhood kissaten coffee bars, and wooden machiya townhouses still set the pace of the morning.
+            </p>
+            <div class="hero-footer">
+              <div class="author-mini">
+                <div class="author-avatar" aria-hidden="true">ML</div>
+                <div>
+                  <div class="author-name">Maya Lin</div>
+                  <div class="author-role">Kyoto &amp; Kansai</div>
+                </div>
+              </div>
+              <button type="button" class="btn-primary" data-open-story="kyoto-dawn">
+                Read Story
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Filter & Search Toolbar -->
+    <section class="toolbar-section" id="stories" aria-label="Filter and search stories">
+      <div class="container toolbar-inner">
+        <div class="filter-pills" role="tablist" aria-label="Filter stories by category">
+          <button type="button" class="filter-pill active" data-category="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-pill" data-category="Asia" role="tab" aria-selected="false">Asia</button>
+          <button type="button" class="filter-pill" data-category="Europe" role="tab" aria-selected="false">Europe</button>
+          <button type="button" class="filter-pill" data-category="Americas" role="tab" aria-selected="false">Americas</button>
+          <button type="button" class="filter-pill" data-category="Mountains" role="tab" aria-selected="false">Mountains</button>
+          <button type="button" class="filter-pill" data-category="Coastal" role="tab" aria-selected="false">Coastal</button>
+          <button type="button" class="filter-pill" data-category="Food & Culture" role="tab" aria-selected="false">Food &amp; Culture</button>
+        </div>
+
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <label for="search-input" class="sr-only">Search travel stories</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search places, trails, food..."
+            autocomplete="off"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Layout: Stories Grid + Sidebar -->
+    <section class="content-section">
+      <div class="container content-grid">
+        <div class="stories-column">
+          <div class="section-heading">
+            <h2 id="stories-heading">Latest Dispatches</h2>
+            <span class="results-count" id="results-count">6 stories</span>
+          </div>
+
+          <div class="articles-grid" id="articles-grid" aria-live="polite">
+            <!-- Populated by js/app.js -->
+          </div>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <p>No travel stories match your current filter.</p>
+            <button type="button" class="btn-secondary" id="reset-filters-btn">Reset Filters</button>
+          </div>
+        </div>
+
+        <aside class="sidebar" aria-label="Traveler profile and guides">
+          <!-- About Widget -->
+          <section class="widget-card profile-widget">
+            <div class="profile-header">
+              <div class="profile-avatar" aria-hidden="true">NJ</div>
+              <div>
+                <h3>Editorial Collective</h3>
+                <p class="muted">Slow travel &amp; field notes</p>
+              </div>
+            </div>
+            <p class="widget-copy">
+              Independent dispatches written on the road—covering mountain passes, coastal towns, local kitchens, and rail journeys without the tourist checklists.
+            </p>
+            <dl class="stats-grid">
+              <div>
+                <dt>Countries</dt>
+                <dd>42</dd>
+              </div>
+              <div>
+                <dt>Stories</dt>
+                <dd>128</dd>
+              </div>
+              <div>
+                <dt>Rail Miles</dt>
+                <dd>18.4k</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Popular Destinations Widget -->
+          <section class="widget-card" id="destinations">
+            <h3 class="widget-title">Popular Destinations</h3>
+            <ul class="destination-list">
+              <li>
+                <button type="button" class="destination-btn" data-quick-search="Kyoto">
+                  <span class="dest-name">Kyoto, Japan</span>
+                  <span class="dest-meta">Temples &amp; Tea</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="destination-btn" data-quick-search="Dolomites">
+                  <span class="dest-name">Dolomites, Italy</span>
+                  <span class="dest-meta">Alpine Trails</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="destination-btn" data-quick-search="Oaxaca">
+                  <span class="dest-name">Oaxaca, Mexico</span>
+                  <span class="dest-meta">Markets &amp; Craft</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="destination-btn" data-quick-search="Patagonia">
+                  <span class="dest-name">El Chaltén, Argentina</span>
+                  <span class="dest-meta">Granite Peaks</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="destination-btn" data-quick-search="Lisbon">
+                  <span class="dest-name">Lisbon, Portugal</span>
+                  <span class="dest-meta">Atlantic Coast</span>
+                </button>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Newsletter Widget -->
+          <section class="widget-card newsletter-widget" id="newsletter">
+            <h3 class="widget-title">Sunday Field Notes</h3>
+            <p class="widget-copy">
+              One thoughtful travel dispatch and a handpicked route map every Sunday morning. No spam.
+            </p>
+            <form id="newsletter-form" class="newsletter-form" novalidate>
+              <label for="newsletter-email" class="sr-only">Email address</label>
+              <input
+                type="email"
+                id="newsletter-email"
+                name="email"
+                placeholder="you@example.com"
+                required
+              />
+              <button type="submit" class="btn-primary btn-full">Subscribe</button>
+              <p class="form-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">Nomad<strong>Journal</strong></span>
+        <p class="muted">Field notes from slow journeys across six continents.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#featured">Featured</a>
+        <a href="#stories">Stories</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#newsletter">Newsletter</a>
+      </div>
+      <p class="copyright">&copy; 2026 Nomad Journal. Crafted for slow travelers.</p>
+    </div>
+  </footer>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="story-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-header">
+        <div class="modal-meta-top">
+          <span class="tag-pill" id="modal-category">Category</span>
+          <span class="muted" id="modal-read-time">5 min read</span>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Close article">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+
+      <div class="modal-body" id="modal-scroll-body">
+        <div class="modal-cover">
+          <img id="modal-image" src="" alt="" />
+        </div>
+        <h2 id="modal-title">Story Title</h2>
+        <div class="modal-author-row">
+          <span id="modal-author">Author</span>
+          <span aria-hidden="true">•</span>
+          <span id="modal-location">Location</span>
+          <span aria-hidden="true">•</span>
+          <time id="modal-date">Date</time>
+        </div>
+
+        <div class="modal-prose" id="modal-prose"></div>
+
+        <aside class="travel-tip-box">
+          <h3>Field Tip</h3>
+          <p id="modal-tip"></p>
+        </aside>
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" class="btn-secondary" id="modal-like-btn" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span>Like</span>
+          <span id="modal-like-count">0</span>
+        </button>
+
+        <button type="button" class="btn-secondary" id="modal-bookmark-btn" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span id="modal-bookmark-label">Save Story</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+
+</html>
